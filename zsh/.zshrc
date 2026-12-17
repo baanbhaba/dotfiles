@@ -2,9 +2,27 @@
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME="robbyrussell"
 
-plugins=(git)
+plugins=(
+    git
+    fzf
+    sudo
+    zsh-autosuggestions
+    zsh-syntax-highlighting
+    history-substring-search
+)
 
 source $ZSH/oh-my-zsh.sh
+
+# Up/Down arrow substring history search (normal + application cursor modes)
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+bindkey '^[OA' history-substring-search-up
+bindkey '^[OB' history-substring-search-down
+[[ -n "${terminfo[kcuu1]}" ]] && bindkey "$terminfo[kcuu1]" history-substring-search-up
+[[ -n "${terminfo[kcud1]}" ]] && bindkey "$terminfo[kcud1]" history-substring-search-down
+
+# Autosuggestions strategy
+ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 
 # User configuration
 export EDITOR='nvim'
@@ -30,6 +48,16 @@ alias ff-theme="firefox-theme-sync"
 alias sdc="~/.local/bin/sdc"
 alias sddms="~/.local/bin/sddms"
 alias sdbms="~/.local/bin/sddms"
+
+# Kitty Kittens (Plugins)
+if [[ "$TERM" == "xterm-kitty" ]] && command -v kitten &>/dev/null; then
+    alias icat="kitten icat"
+    alias kdiff="kitten diff"
+    alias kssh="kitten ssh"
+    alias hg="kitten hyperlinked-grep"
+    alias kfiles="kitten choose-files"
+    alias kedit="kitten edit-in-kitty"
+fi
 
 # Zoxide (smart directory jump)
 if command -v zoxide &>/dev/null; then

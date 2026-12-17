@@ -52,7 +52,7 @@ EOF
                 fi
             else
                 # Start hyprpaper daemon via Hyprland
-                hyprctl dispatch exec hyprpaper 2>/dev/null || hyprpaper &
+                hyprctl dispatch 'hl.dsp.exec_cmd("hyprpaper")' 2>/dev/null || setsid -f hyprpaper >/dev/null 2>&1
             fi
         elif command -v swaybg >/dev/null 2>&1; then
             killall swaybg 2>/dev/null

@@ -1,24 +1,18 @@
 {
     "label" : "lock",
-    "action" : "paplay ~/.config/hypr/sounds/lock.wav 2>/dev/null; pidof hyprlock >/dev/null || hyprlock",
+    "action" : "sh -c 'SND=\"$HOME/.config/hypr/sounds/current/lock.wav\"; [ -f \"$SND\" ] || SND=\"$HOME/.config/hypr/sounds/lock.wav\"; [ ! -f \"$HOME/.config/hypr/.sounds_muted\" ] && paplay \"$SND\" 2>/dev/null & pidof hyprlock >/dev/null || hyprlock'",
     "text" : "Lock (L)",
     "keybind" : "l"
 }
 {
     "label" : "logout",
-    "action" : "hyprctl dispatch exit",
+    "action" : "hyprctl dispatch 'hl.dsp.exit()'",
     "text" : "Logout (E)",
     "keybind" : "e"
 }
 {
-    "label" : "suspend",
-    "action" : "paplay ~/.config/hypr/sounds/lock.wav 2>/dev/null; pidof hyprlock >/dev/null || hyprlock & sleep 0.5 && systemctl suspend",
-    "text" : "Suspend (U)",
-    "keybind" : "u"
-}
-{
     "label" : "hibernate",
-    "action" : "systemctl hibernate",
+    "action" : "~/.local/bin/hibernate-lock.sh",
     "text" : "Hibernate (H)",
     "keybind" : "h"
 }

@@ -1,0 +1,32 @@
+[Default Applications]
+text/markdown=instant-editor.desktop
+text/x-markdown=instant-editor.desktop
+text/plain=instant-editor.desktop
+text/english=instant-editor.desktop
+text/x-makefile=instant-editor.desktop
+text/x-c++hdr=instant-editor.desktop
+text/x-c++src=instant-editor.desktop
+text/x-chdr=instant-editor.desktop
+text/x-csrc=instant-editor.desktop
+text/x-java=instant-editor.desktop
+text/x-tex=instant-editor.desktop
+text/x-python=instant-editor.desktop
+text/x-lua=instant-editor.desktop
+application/json=instant-editor.desktop
+application/x-yaml=instant-editor.desktop
+application/toml=instant-editor.desktop
+application/x-shellscript=instant-editor.desktop
+text/x-c=instant-editor.desktop
+text/x-c++=instant-editor.desktop
+x-scheme-handler/obsidian=obsidian.desktop
+application/pdf=firefox.desktop
+text/html=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/about=firefox.desktop
+x-scheme-handler/unknown=firefox.desktop
+
+[Added Associations]
+text/markdown=instant-editor.desktop;
+text/x-markdown=instant-editor.desktop;
+text/plain=instant-editor.desktop;

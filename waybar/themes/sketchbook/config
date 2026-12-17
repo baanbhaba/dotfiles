@@ -7,7 +7,6 @@
     "margin-right": 20,
     "spacing": 6,
     "modules-left": [
-        "custom/music",
         "hyprland/workspaces"
     ],
     "modules-center": [
@@ -29,25 +28,13 @@
         "active-only": false,
         "all-outputs": true,
         "format": "{id}",
-        "on-click": "hyprctl dispatch workspace {id}"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = {id} })'"
     },
     "clock": {
         "interval": 60,
         "format": "\ud83d\uddd3\ufe0f {:%I:%M %p | %A, %d %b}",
         "format-alt": "\ud83d\udd8b\ufe0f {:%Y \u00b7 %b %d}",
         "tooltip-format": "<big>{:%B %Y}</big>\n<tt>{calendar}</tt>"
-    },
-    "custom/music": {
-        "format": "{}",
-        "return-type": "json",
-        "exec": "/home/baanbhaba/.local/bin/waybar-music",
-        "interval": 2,
-        "on-click": "/home/baanbhaba/.local/bin/music-click --toggle",
-        "on-click-right": "/home/baanbhaba/.local/bin/music-click --library",
-        "on-click-middle": "playerctl -p com.github.neithern.g4music play-pause",
-        "on-scroll-up": "/home/baanbhaba/.local/bin/flac-queue next",
-        "on-scroll-down": "/home/baanbhaba/.local/bin/flac-queue prev",
-        "tooltip": true
     },
     "custom/weather": {
         "format": "{}",

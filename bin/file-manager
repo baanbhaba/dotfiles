@@ -1,3 +1,7 @@
 #!/usr/bin/env bash
 export PATH="$HOME/.local/bin:$PATH"
-exec kitty --class yazi-fm --title "Files" -e "$HOME/.local/bin/yazi" "$@"
+if command -v yazi >/dev/null 2>&1; then
+    exec kitty --class yazi-fm --title "Files" -e yazi "$@"
+elif command -v dolphin >/dev/null 2>&1; then
+    exec dolphin "$@"
+fi

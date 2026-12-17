@@ -29,47 +29,47 @@
 
     "custom/ws1": {
         "format": "1",
-        "on-click": "sh -c 'hyprctl dispatch workspace 1'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 1 })'"
     },
 
     "custom/ws2": {
         "format": "2",
-        "on-click": "sh -c 'hyprctl dispatch workspace 2'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 2 })'"
     },
 
     "custom/ws3": {
         "format": "3",
-        "on-click": "sh -c 'hyprctl dispatch workspace 3'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 3 })'"
     },
 
     "custom/ws4": {
         "format": "4",
-        "on-click": "sh -c 'hyprctl dispatch workspace 4'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 4 })'"
     },
 
     "custom/ws5": {
         "format": "5",
-        "on-click": "sh -c 'hyprctl dispatch workspace 5'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 5 })'"
     },
 
     "custom/ws6": {
         "format": "6",
-        "on-click": "sh -c 'hyprctl dispatch workspace 6'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 6 })'"
     },
 
     "custom/ws7": {
         "format": "7",
-        "on-click": "sh -c 'hyprctl dispatch workspace 7'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 7 })'"
     },
 
     "custom/ws8": {
         "format": "8",
-        "on-click": "sh -c 'hyprctl dispatch workspace 8'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 8 })'"
     },
 
     "custom/ws9": {
         "format": "9",
-        "on-click": "sh -c 'hyprctl dispatch workspace 9'"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = 9 })'"
     },
 
     "clock": {

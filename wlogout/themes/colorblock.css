@@ -41,13 +41,6 @@ button:focus, button:active, button:hover {
     box-shadow: 0 8px 24px rgba(142, 124, 168, 0.35);
 }
 
-#suspend:hover {
-    background-color: #7d9d8b;
-    color: #ffffff;
-    border-color: #7d9d8b;
-    box-shadow: 0 8px 24px rgba(125, 157, 139, 0.35);
-}
-
 #hibernate:hover {
     background-color: #d98880;
     color: #ffffff;
@@ -71,7 +64,6 @@ button:focus, button:active, button:hover {
 
 #lock { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
 #logout { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
-#suspend { background-image: image(url("/usr/share/wlogout/icons/suspend.png")); }
 #hibernate { background-image: image(url("/usr/share/wlogout/icons/hibernate.png")); }
 #shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
 #reboot { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }

@@ -1,4 +1,73 @@
-#!/usr/bin/env bash
-# Dedicated launcher for instant floating Neovim editor
-export PATH="$HOME/.local/bin:$PATH"
-exec kitty --class instant-editor --title "Neovim" -e nvim "$@"
+#!/usr/bin/env python3
+"""Launcher for the floating Neovim window with file:// URI and line-anchor support."""
+
+import os
+import re
+import sys
+from urllib.parse import unquote, urlsplit
+
+
+def parse_target(arg: str) -> tuple[list[str], str | None]:
+    """Convert a file:// URI, path#Lline, or path:line into nvim args and a file path."""
+    if arg.startswith(("http://", "https://")):
+        return [arg], None
+
+    if arg.startswith("file://"):
+        parsed = urlsplit(arg)
+        path = unquote(parsed.path)
+        line_match = re.match(r"^[lL]?(\d+)(?:[:-].*)?$", parsed.fragment or "")
+        if line_match:
+            return [f"+{line_match.group(1)}", path], path
+        return [path], path
+
+    # Handle plain path#L12 or path:12(:col) if the literal path does not exist
+    if not arg.startswith(("-", "+")) and not os.path.exists(arg):
+        frag_match = re.match(r"^(.+)#[lL]?(\d+)(?:[:-].*)?$", arg)
+        if frag_match and os.path.exists(frag_match.group(1)):
+            path = frag_match.group(1)
+            return [f"+{frag_match.group(2)}", path], path
+
+        colon_match = re.match(r"^(.+):(\d+)(?::\d+)?$", arg)
+        if colon_match and os.path.exists(colon_match.group(1)):
+            path = colon_match.group(1)
+            return [f"+{colon_match.group(2)}", path], path
+
+    if not arg.startswith(("-", "+")):
+        return [arg], arg
+
+    return [arg], None
+
+
+def main() -> None:
+    local_bin = os.path.expanduser("~/.local/bin")
+    path_parts = os.environ.get("PATH", "").split(os.pathsep)
+    if local_bin not in path_parts:
+        os.environ["PATH"] = f"{local_bin}{os.pathsep}{os.environ.get('PATH', '')}"
+
+    nvim_args: list[str] = []
+    first_file: str | None = None
+
+    for arg in sys.argv[1:]:
+        parsed_args, file_path = parse_target(arg)
+        nvim_args.extend(parsed_args)
+        if first_file is None and file_path:
+            first_file = file_path
+
+    kitty_cmd = ["kitty", "-o", "remember_window_size=no", "--class", "instant-editor"]
+
+    if first_file:
+        abs_file = os.path.abspath(os.path.expanduser(first_file))
+        parent_dir = os.path.dirname(abs_file)
+        title = f"Neovim — {os.path.basename(abs_file)}"
+        kitty_cmd.extend(["--title", title])
+        if os.path.isdir(parent_dir):
+            kitty_cmd.extend(["--working-directory", parent_dir])
+    else:
+        kitty_cmd.extend(["--title", "Neovim"])
+
+    kitty_cmd.extend(["-e", "nvim", *nvim_args])
+    os.execvp("kitty", kitty_cmd)
+
+
+if __name__ == "__main__":
+    main()

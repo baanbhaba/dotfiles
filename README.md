@@ -1,6 +1,6 @@
 # 🪐 Hyprland Rice v2.0 — Interconnected Desktop Ecosystem
 
-A complete, self-contained, automated Wayland desktop rice built on **Hyprland**, featuring **7 distinct aesthetic themes**, bespoke typography, theme-synchronized audio packs, live Neovim RPC theming, and a Hi-Res FLAC music production suite.
+A complete, self-contained, automated Wayland desktop rice built on **Hyprland**, featuring **7 distinct aesthetic themes**, bespoke typography, theme-synchronized audio packs, and live Neovim RPC theming.
 
 ---
 
@@ -48,18 +48,6 @@ Every theme change updates the live sound pack in `~/.config/hypr/sounds/current
 
 ---
 
-## 🎵 Hi-Res FLAC Music Suite
-
-An integrated terminal audio workstation built directly into the rice:
-
-- **Music HUD (`SUPER + ALT + M`)**: Floating desktop visualizer and real-time synchronized karaoke lyrics fetched via Python `syncedlyrics`.
-- **Mini Player (`SUPER + CTRL + M`)**: Compact floating desktop widget with play/pause, seek, volume, and cover art.
-- **Fuzzy Album / Song Browser (`SUPER + SHIFT + M`)**: Rofi-powered instant search across your entire FLAC library with auto-queueing.
-- **Discord Rich Presence (`flac-discord-rpc`)**: Real-time track title, artist, album art, and progress broadcasting to Discord.
-- **Parametric EQ Preset Switcher (`rofi-eq`)**: Quick audio profile switcher (Flat, Bass Boost, Vocal, Acoustic).
-
----
-
 ## 💾 Git Master Backup Suite (Universal CLI & GUI)
 
 A universal repository discovery and multi-drive auto-backup utility designed to run on any computer for any user:
@@ -90,7 +78,7 @@ A universal repository discovery and multi-drive auto-backup utility designed to
 | `SUPER + C` / `SUPER + N` | Neovim Instant Editor |
 | `SUPER + ESCAPE` | Rofi Application Launcher |
 | `SUPER + R` | Rofi Command Runner |
-| `SUPER + M` | Glassmorphic Power Menu (Lock, Suspend, Reboot, Shutdown) |
+| `SUPER + M` | Glassmorphic Power Menu (Lock, Hibernate, Reboot, Shutdown) |
 | `SUPER + W` | Close Active Window |
 | `SUPER + V` | Toggle Floating Window |
 | `SUPER + F` | Fullscreen Window |
@@ -108,15 +96,9 @@ A universal repository discovery and multi-drive auto-backup utility designed to
 | `SUPER + SHIFT + Z` | Zen Mode (Minimalist focus toggle) |
 | `SUPER + SHIFT + A` | Toggle Floating Cava Audio Visualizer |
 
-### FLAC Music & Typing Engine
+### Typing Engine
 | Shortcut | Action |
 | :--- | :--- |
-| `SUPER + ALT + M` | Toggle Music HUD (Lyrics + Visualizer) |
-| `SUPER + CTRL + M` | Toggle FLAC Mini Player |
-| `SUPER + SHIFT + M` | Rofi Hi-Res FLAC Library Browser |
-| `SUPER + ALT + F` | Toggle Favorite Status for Current Track |
-| `SUPER + ALT + N` | Skip to Next Song in Queue |
-| `SUPER + ALT + P` | Go to Previous Song |
 | `SUPER + ALT + K` | Toggle `thockd` Mechanical Typing Audio Daemon |
 
 ### Screenshots
@@ -144,7 +126,7 @@ A universal repository discovery and multi-drive auto-backup utility designed to
 ```text
 dotfiles/
 ├── install.sh             # Fully automated cross-distro installer
-├── bin/                   # 40+ Rice & FLAC suite executables (~/.local/bin)
+├── bin/                   # Custom rice executables (~/.local/bin)
 ├── fonts/                 # Curated bespoke typography (Silkscreen, VT323, Cinzel, Nunito, Space Grotesk)
 ├── hypr/
 │   ├── hyprland.conf      # Main compositor layout, rules, and keybindings

@@ -4,7 +4,7 @@ ws="$1"
 action="$2"
 
 if [ "$action" = "switch" ]; then
-    hyprctl dispatch workspace "$ws"
+    ~/.local/bin/wswitch "$ws"
     exit 0
 fi
 

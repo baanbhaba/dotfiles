@@ -20,8 +20,11 @@ set_theme() {
     local theme=$1
     echo "$theme" > "$CURRENT_THEME_FILE"
     
-    # Hyprland
+    # Hyprland (both legacy .conf and 0.57+ .lua)
     ln -sf "$THEMES_DIR/$theme/hyprland.conf" "$HOME/.config/hypr/hyprland.conf"
+    if [ -f "$THEMES_DIR/$theme/hyprland.lua" ]; then
+        ln -sf "$THEMES_DIR/$theme/hyprland.lua" "$HOME/.config/hypr/hyprland.lua"
+    fi
     
     # Hyprlock
     ln -sf "$THEMES_DIR/$theme/hyprlock.conf" "$HOME/.config/hypr/hyprlock.conf"
@@ -57,7 +60,12 @@ set_theme() {
     # SwayOSD Theme Sync
     if [ -f "$HOME/.config/swayosd/themes/$theme.css" ]; then
         ln -sf "$HOME/.config/swayosd/themes/$theme.css" "$HOME/.config/swayosd/style.css"
-        systemctl --user restart swayosd.service 2>/dev/null || true
+        if systemctl --user list-unit-files swayosd.service 2>/dev/null | grep -q swayosd.service; then
+            systemctl --user restart swayosd.service 2>/dev/null || true
+        elif command -v swayosd-server >/dev/null 2>&1; then
+            pkill -x swayosd-server 2>/dev/null || true
+            setsid -f swayosd-server >/dev/null 2>&1
+        fi
     fi
     
     # Dolphin / KDE Qt Colors Sync
@@ -133,7 +141,7 @@ reload_all() {
     hyprctl reload
     killall waybar 2>/dev/null
     sleep 0.2
-    hyprctl dispatch exec waybar
+    hyprctl dispatch 'hl.dsp.exec_cmd("waybar")' 2>/dev/null || setsid -f waybar >/dev/null 2>&1
     makoctl reload 2>/dev/null || (killall mako 2>/dev/null && mako &)
     pkill -SIGUSR1 kitty 2>/dev/null
     # Live reload running Neovim instances

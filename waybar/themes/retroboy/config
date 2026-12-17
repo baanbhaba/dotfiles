@@ -7,7 +7,6 @@
     "margin-right": 14,
     "spacing": 8,
     "modules-left": [
-        "custom/music",
         "hyprland/workspaces"
     ],
     "modules-center": [
@@ -30,7 +29,7 @@
         "active-only": false,
         "all-outputs": true,
         "format": "[{id}]",
-        "on-click": "hyprctl dispatch workspace {id}"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = {id} })'"
     },
     "clock": {
         "interval": 60,
@@ -50,18 +49,6 @@
                 "today": "<span background='#9bbc0f' color='#0f380f'><b>{}</b></span>"
             }
         }
-    },
-    "custom/music": {
-        "format": "\u266a {}",
-        "return-type": "json",
-        "exec": "/home/baanbhaba/.local/bin/waybar-music",
-        "interval": 2,
-        "on-click": "/home/baanbhaba/.local/bin/music-click --toggle",
-        "on-click-right": "/home/baanbhaba/.local/bin/music-click --library",
-        "on-click-middle": "playerctl -p com.github.neithern.g4music play-pause",
-        "on-scroll-up": "/home/baanbhaba/.local/bin/flac-queue next",
-        "on-scroll-down": "/home/baanbhaba/.local/bin/flac-queue prev",
-        "tooltip": true
     },
     "network": {
         "format-wifi": "WIFI {essid}",

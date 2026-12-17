@@ -1,0 +1,14 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Neovim (Floating)
+GenericName=Text Editor
+Comment=Open Markdown and text files in floating Neovim
+Exec=/home/baanbhaba/.local/bin/instant-editor %U
+Icon=nvim
+Categories=Utility;TextEditor;Development;
+Keywords=Text;editor;markdown;nvim;
+Terminal=false
+StartupNotify=true
+StartupWMClass=instant-editor
+MimeType=text/markdown;text/x-markdown;text/plain;text/english;text/x-makefile;text/x-c++hdr;text/x-c++src;text/x-chdr;text/x-csrc;text/x-java;text/x-moc;text/x-pascal;text/x-tcl;text/x-tex;text/x-python;text/x-lua;application/json;application/x-yaml;application/toml;application/x-shellscript;text/x-c;text/x-c++;

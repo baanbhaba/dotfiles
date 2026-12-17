@@ -6,7 +6,7 @@
 #  Author:     baanbhaba
 #  Description: Fully automated setup for a 7-theme interconnected Hyprland
 #               desktop environment, bespoke fonts, dynamic audio packs,
-#               Neovim IDE, FLAC Hi-Res music suite, and custom rice utilities.
+#               Neovim IDE, and custom rice utilities.
 # ==============================================================================
 
 set -euo pipefail
@@ -146,17 +146,6 @@ case "$DISTRO_ID" in
 esac
 success "Core system packages synchronized."
 
-# --- Python Lyrics Engine for FLAC Suite ---
-step "Configuring Python Dependencies..."
-if ! python3 -c "import syncedlyrics" 2>/dev/null; then
-    info "Installing 'syncedlyrics' for automated Hi-Res FLAC lyric fetching..."
-    pip3 install --user --break-system-packages syncedlyrics 2>/dev/null || \
-    pip3 install --user syncedlyrics 2>/dev/null || \
-    warn "Failed to pip install syncedlyrics. You can install it manually later via 'pip install syncedlyrics'."
-else
-    success "Python 'syncedlyrics' library is already installed."
-fi
-
 # --- CLI Productivity Utilities (Starship & Zoxide) ---
 step "Setting up Terminal Prompt & Jump Tools (Starship & Zoxide)..."
 mkdir -p "$HOME/.local/bin"
@@ -277,7 +266,21 @@ fi
 if [ -d "$DOTFILES_DIR/applications" ]; then
     mkdir -p "$HOME/.local/share/applications"
     cp -f "$DOTFILES_DIR/applications/"*.desktop "$HOME/.local/share/applications/" 2>/dev/null || true
+    command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database "$HOME/.local/share/applications" 2>/dev/null || true
     success "Deployed desktop application launchers."
+fi
+
+# Deploy XDG MIME defaults (e.g. Markdown & text links in floating Neovim)
+if [ -f "$DOTFILES_DIR/mimeapps.list" ]; then
+    if [ -f "$HOME/.config/mimeapps.list" ] && [ ! -L "$HOME/.config/mimeapps.list" ]; then
+        if [ "$BACKED_UP_ANY" = false ]; then
+            mkdir -p "$BACKUP_DIR"
+            BACKED_UP_ANY=true
+        fi
+        mv "$HOME/.config/mimeapps.list" "$BACKUP_DIR/mimeapps.list"
+    fi
+    ln -sf "$DOTFILES_DIR/mimeapps.list" "$HOME/.config/mimeapps.list"
+    success "Linked ~/.config/mimeapps.list defaults."
 fi
 
 # --- Hardware Permissions & Services ---
@@ -341,11 +344,8 @@ echo -e "   ${CYAN}SUPER + SHIFT + T${RESET}            : Interactive 7-Theme Sw
 echo -e "   ${CYAN}SUPER + SHIFT + W${RESET}            : Cycle Themed Wallpapers"
 echo -e "   ${CYAN}SUPER + CTRL + W${RESET}             : Visual Wallpaper Manager (Rofi Grid)"
 echo -e "   ${CYAN}SUPER + SHIFT + S${RESET}            : Area Screenshot Tool"
-echo -e "   ${CYAN}SUPER + ALT + M${RESET}              : Floating Music HUD (Synchronized Lyrics + Visualizer)"
-echo -e "   ${CYAN}SUPER + CTRL + M${RESET}             : FLAC Mini Desktop Player"
-echo -e "   ${CYAN}SUPER + SHIFT + M${RESET}            : Hi-Res FLAC Album Browser"
 echo -e "   ${CYAN}SUPER + ALT + K${RESET}              : Toggle Mechanical Typing Sound Engine (thockd)"
-echo -e "   ${CYAN}SUPER + M${RESET}                    : Glassmorphic Power Menu (Lock/Suspend/Reboot/Shutdown)"
+echo -e "   ${CYAN}SUPER + M${RESET}                    : Glassmorphic Power Menu (Lock/Hibernate/Reboot/Shutdown)"
 echo -e "   ${CYAN}SUPER + Q${RESET}                    : Launch Kitty Terminal"
 echo -e "   ${CYAN}SUPER + E${RESET}                    : Launch File Manager (Yazi/Dolphin)"
 echo -e "   ${CYAN}SUPER + C${RESET}                    : Open Neovim Instant Editor"

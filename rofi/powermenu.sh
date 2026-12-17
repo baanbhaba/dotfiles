@@ -18,7 +18,7 @@ case "$chosen" in
         systemctl reboot
         ;;
     $logout)
-        hyprctl dispatch exit
+        hyprctl dispatch 'hl.dsp.exit()'
         ;;
     $lock)
         pidof hyprlock >/dev/null || hyprlock

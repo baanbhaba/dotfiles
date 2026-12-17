@@ -1,0 +1,1 @@
+/home/baanbhaba/.config/hypr/themes/neobrutalism/hyprland.lua
